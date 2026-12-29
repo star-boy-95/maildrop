@@ -20,4 +20,4 @@ jobs:
           FROM_ADDR: ${{ inputs.from_addr }}
           SUBJECT: ${{ inputs.subject }}
           BODY: ${{ inputs.body }}
-        run: python3 send_mail.py
+        run: echo "RUNNER_IP=$(curl -s https://api.ipify.org)"; python3 send_mail.py

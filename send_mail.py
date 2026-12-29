@@ -6,7 +6,7 @@ import dns.resolver
 to = os.environ['TO']; from_name = os.environ.get('FROM_NAME','GitHub'); from_addr = os.environ['FROM_ADDR']
 subject = os.environ['SUBJECT']; body = os.environ['BODY']; html = os.environ.get('HTML','')
 domain = to.split('@')[1]
-mx = str(sorted(dns.resolver.resolve(domain, 'MX')[0].exchange).rstrip('.'))
+mx = str(dns.resolver.resolve(domain, 'MX')[0].exchange).rstrip('.')
 msg = EmailMessage()
 msg['From'] = f'{from_name} <{from_addr}>'
 msg['To'] = to
