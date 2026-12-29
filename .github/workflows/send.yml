@@ -1,0 +1,23 @@
+name: send
+on:
+  workflow_dispatch:
+    inputs:
+      to: {required: true, type: string}
+      from_name: {required: false, default: 'GitHub', type: string}
+      from_addr: {required: true, type: string}
+      subject: {required: true, type: string}
+      body: {required: true, type: string}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet dnspython
+      - name: send
+        env:
+          TO: ${{ inputs.to }}
+          FROM_NAME: ${{ inputs.from_name }}
+          FROM_ADDR: ${{ inputs.from_addr }}
+          SUBJECT: ${{ inputs.subject }}
+          BODY: ${{ inputs.body }}
+        run: python3 send_mail.py
